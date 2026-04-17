@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRD-Permites Real Estate Services | Licensed Broker</title><meta name="description" content="Premium luxury real estate services by Mary Rose Permites. Find your dream home in Antipolo, BGC, Makati, and more."><meta name="keywords" content="Real Estate, Philippines, Condo, Mary Rose Permites, MRD-Permites, Luxury Property"><link rel="icon" type="image/jpeg" href="assets/images/mrd-logo.jpg"><meta property="og:type" content="website"><meta property="og:title" content="MRD-Permites Real Estate Services"><meta property="og:description" content="Licensed Real Estate Broker Mary Rose Permites. Premium property listings in the Philippines."><meta property="og:image" content="assets/images/mrd-logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // Initialize EmailJS with the Public Key
+            emailjs.init("PzfZP_65ZOCshol2a"); 
+        })();
+    </script>
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 100px;
+        }
+        .contact-info-card {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 5px;
+        }
+        .contact-info-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .contact-item i {
+            color: var(--primary-color);
+            margin-top: 5px;
+        }
+        .contact-form-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 2px;
+            outline: none;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Calendar Styles */
+        .calendar-container {
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header h4 {
+            margin: 0;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .calendar-nav button {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .calendar-nav button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .calendar-weekday {
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            padding: 10px 5px;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            cursor: pointer;
+            background: var(--white);
+            font-size: 0.9rem;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .calendar-day:hover:not(.disabled):not(.other-month) {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .calendar-day.other-month {
+            color: #ccc;
+            cursor: default;
+        }
+
+        .calendar-day.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+            background: #f5f5f5;
+        }
+
+        .calendar-day.available {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .calendar-day.selected {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            border-color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .calendar-day.today {
+            border: 2px solid var(--primary-color);
+        }
+
+        .selected-date-display {
+            background: var(--white);
+            border: 1px solid #ddd;
+            padding: 12px;
+            border-radius: 3px;
+            margin-top: 15px;
+            text-align: center;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .selected-date-display.active {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        #time-slot-container {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .time-slot-btn {
+            transition: var(--transition);
+        }
+
+        .time-slot-btn:active {
+            transform: scale(0.98);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Confirmation Note */
+        .confirmation-note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            border-radius: 3px;
+            margin-top: 20px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .confirmation-note.show {
+            display: block;
+        }
+
+        .confirmation-note h4 {
+            margin-top: 0;
+            color: #1565c0;
+            font-size: 1rem;
+        }
+
+        .confirmation-note p {
+            margin: 8px 0;
+            color: #0d47a1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .confirmation-note strong {
+            color: #1565c0;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .booking-info-box {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 3px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .booking-info-box strong {
+            color: var(--secondary-color);
+        }
+
+        .availability-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 8px 12px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header scrolled">
+        <nav class="nav container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;"><img src="assets/images/mrd-logo.jpg" alt="MRD Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color);"><div style="display: flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.2rem; color: var(--primary-color); margin-left: 0;">MRD-PERMITES</span><span style="font-size: 0.6rem; color: var(--white); letter-spacing: 1px; font-family: 'Poppins', sans-serif;" class="logo-sub">REAL ESTATE SERVICES</span></div></a>
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="listings.html" class="nav-link">Properties</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            <div class="nav-btns">
+                <a href="listings.html" class="btn btn-primary">Book a Viewing</a>
+                <button class="mobile-menu-btn"><i data-lucide="menu"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" style="padding-top: 100px;">
+        <section class="section container">
+            <div class="section-header">
+                <p class="subtitle">Get In Touch</p>
+                <h2>Contact Us & Schedule Your Tour</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <h3>Let's Talk</h3>
+                    <p style="margin-bottom: 40px; color: #aaa;">Whether you're looking for your dream home or a high-yield investment, we're here to help you every step of the way. Schedule a tour with us to explore premium properties.</p>
+                    
+                    <div class="contact-item">
+                        <i data-lucide="map-pin"></i>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">Office Location</h4>
+                            <p style="color: #aaa;">Bible Baptist Church of Antipolo City Inc., Santana Rd., Brgy. San Luis, Antipolo City</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="phone"></i>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">Phone</h4>
+                            <p style="color: #aaa;">+63-927-422-3645</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="mail"></i>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">Email</h4>
+                            <p style="color: #aaa;">amoresj631@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <h4 style="margin-bottom: 20px;">Follow Us</h4>
+                        <div class="social-links">
+                            <a href="https://facebook.com/mrdpermites"><i data-lucide="facebook"></i></a>
+                            <a href="https://facebook.com/mrdpermites"><i data-lucide="instagram"></i></a>
+                            <a href="https://facebook.com/mrdpermites"><i data-lucide="linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-card">
+                    <div class="success-message" id="success-message">
+                        <strong>✓ Success!</strong> Your tour booking has been submitted successfully. We'll confirm your appointment shortly.
+                    </div>
+
+                    <div class="confirmation-note" id="confirmation-note">
+                        <h4>📧 What Happens Next?</h4>
+                        <p><strong>We will contact you via email or Facebook</strong> to confirm your tour appointment and provide additional details.</p>
+                        <p>Our team typically responds within 24 hours during business days. Thank you for choosing MRD-Permites!</p>
+                    </div>
+
+                    <div class="booking-info-box">
+                        <strong>📅 Tour Day Booking:</strong> Select your preferred tour date and time from the calendar below. Tours are available Tuesday to Friday at 10:00 AM or 2:00 PM.
+                    </div>
+
+                    <div class="availability-badge">
+                        ✓ Available: Tuesday - Friday | Times: 10:00 AM, 2:00 PM
+                    </div>
+
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" name="name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" name="phone" placeholder="Enter your phone number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" name="subject" placeholder="What are you interested in?">
+                        </div>
+
+                        <!-- Calendar Booking Section -->
+                        <div class="form-group">
+                            <label>Select Your Preferred Tour Date</label>
+                            <div class="calendar-container">
+                                <div class="calendar-header">
+                                    <h4 id="calendar-month-year">January 2026</h4>
+                                    <div class="calendar-nav">
+                                        <button type="button" id="prev-month">← Prev</button>
+                                        <button type="button" id="next-month">Next →</button>
+                                    </div>
+                                </div>
+
+                                <div class="calendar-weekdays">
+                                    <div class="calendar-weekday">Sun</div>
+                                    <div class="calendar-weekday">Mon</div>
+                                    <div class="calendar-weekday">Tue</div>
+                                    <div class="calendar-weekday">Wed</div>
+                                    <div class="calendar-weekday">Thu</div>
+                                    <div class="calendar-weekday">Fri</div>
+                                    <div class="calendar-weekday">Sat</div>
+                                </div>
+
+                                <div class="calendar-days" id="calendar-days"></div>
+                            </div>
+
+                            <div class="selected-date-display" id="selected-date-display">
+                                No date selected
+                            </div>
+                            <input type="hidden" name="tour_date" id="tour_date" value="">
+                        </div>
+
+                        <!-- Time Slot Selection -->
+                        <div id="time-slot-container"></div>
+                        <input type="hidden" name="tour_time" id="tour_time" value="">
+
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea name="message" rows="5" placeholder="Tell us more about your property needs..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Schedule Tour & Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="map-section" style="height: 400px; background: #eee; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #777; flex-direction: column; gap: 15px;">
+                <i data-lucide="map" style="width: 50px; height: 50px;"></i>
+                <p>Interactive Google Maps Integration with Street View</p>
+                <p style="font-size: 0.8rem;">(Antipolo City, Philippines)</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;"><img src="assets/images/mrd-logo.jpg" alt="MRD Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color);"><div style="display: flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.2rem; color: var(--primary-color); margin-left: 0;">MRD-PERMITES</span><span style="font-size: 0.6rem; color: var(--white); letter-spacing: 1px; font-family: 'Poppins', sans-serif;" class="logo-sub">REAL ESTATE SERVICES</span></div></a>
+                <p>Your premier partner in finding luxury condominiums and premium properties in the Philippines.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com/mrdpermites"><i data-lucide="facebook"></i></a>
+                    <a href="https://facebook.com/mrdpermites"><i data-lucide="instagram"></i></a>
+                    <a href="https://facebook.com/mrdpermites"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="listings.html">Properties</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i data-lucide="map-pin"></i> Antipolo City, Philippines</p>
+                <p><i data-lucide="phone"></i> +63-927-422-3645</p>
+                <p><i data-lucide="mail"></i> amoresj631@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MRD-Permites Real Estate Services. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/calendar.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

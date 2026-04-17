@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRD-Permites Real Estate Services | Licensed Broker</title><meta name="description" content="Premium luxury real estate services by Mary Rose Permites. Find your dream home in Antipolo, BGC, Makati, and more."><meta name="keywords" content="Real Estate, Philippines, Condo, Mary Rose Permites, MRD-Permites, Luxury Property"><link rel="icon" type="image/jpeg" href="assets/images/mrd-logo.jpg"><meta property="og:type" content="website"><meta property="og:title" content="MRD-Permites Real Estate Services"><meta property="og:description" content="Licensed Real Estate Broker Mary Rose Permites. Premium property listings in the Philippines."><meta property="og:image" content="assets/images/mrd-logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header class="header scrolled">
+        <nav class="nav container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;"><img src="assets/images/mrd-logo.jpg" alt="MRD Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color);"><div style="display: flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.2rem; color: var(--primary-color); margin-left: 0;">MRD-PERMITES</span><span style="font-size: 0.6rem; color: var(--white); letter-spacing: 1px; font-family: 'Poppins', sans-serif;" class="logo-sub">REAL ESTATE SERVICES</span></div></a>
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="listings.html" class="nav-link active">Properties</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-btns">
+                <a href="listings.html" class="btn btn-primary">Book a Viewing</a>
+                <button class="mobile-menu-btn"><i data-lucide="menu"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" style="padding-top: 100px;">
+        <section class="section container">
+            <div class="section-header">
+                <p class="subtitle">Accreditations</p>
+                <h2>Trusted by the Best</h2>
+            </div>
+            <div class="partners-grid" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; opacity: 0.8; margin-bottom: 80px; background: var(--accent-color); padding: 40px; border-radius: 5px;">
+                <div class="partner-logo" style="font-size: 1.1rem; font-weight: 700; color: #333; letter-spacing: 1px;">ARTHALAND</div>
+                <div class="partner-logo" style="font-size: 1.1rem; font-weight: 700; color: #333; letter-spacing: 1px;">SMDC</div>
+                <div class="partner-logo" style="font-size: 1.1rem; font-weight: 700; color: #333; letter-spacing: 1px;">SHANG PROPERTIES</div>
+                <div class="partner-logo" style="font-size: 1.1rem; font-weight: 700; color: #333; letter-spacing: 1px;">RLC</div>
+                <div class="partner-logo" style="font-size: 1.1rem; font-weight: 700; color: #333; letter-spacing: 1px;">TAYLORMADE</div>
+                <div class="partner-logo" style="font-size: 1.1rem; font-weight: 700; color: #333; letter-spacing: 1px;">HAUSTALK</div>
+            </div>
+
+            <div class="section-header">
+                <p class="subtitle">Our Portfolio</p>
+                <h2>Premium Listings</h2>
+            </div>
+
+            <div class="filter-bar" style="background: var(--accent-color); padding: 20px; border-radius: 5px; margin-bottom: 40px; display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end;">
+                <div class="filter-group" style="flex: 1; min-width: 200px;">
+                    <label style="display: block; font-size: 0.8rem; margin-bottom: 5px;">Location</label>
+                    <select id="filter-location" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 2px;">
+                        <option value="all">All Locations</option>
+                        <option value="bgc">BGC, Taguig</option>
+                        <option value="makati">Makati City</option>
+                        <option value="pasay">Pasay City</option>
+                        <option value="mandaluyong">Mandaluyong City</option>
+                        <option value="paranaque">Parañaque City</option>
+                        <option value="rizal">Tanay, Rizal</option>
+                        <option value="bulacan">Bulacan</option>
+                        <option value="batangas">Batangas</option>
+                    </select>
+                </div>
+                <div class="filter-group" style="flex: 1; min-width: 200px;">
+                    <label style="display: block; font-size: 0.8rem; margin-bottom: 5px;">Status</label>
+                    <select id="filter-type" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 2px;">
+                        <option value="all">All Status/Types</option>
+                        <option value="Ready for Occupancy">Ready for Occupancy</option>
+                        <option value="Pre-selling">Pre-selling</option>
+                        <option value="For Sale">For Sale</option>
+                        <option value="Lot Only">Lot Only</option>
+                        <option value="House & Lot">House & Lot</option>
+                    </select>
+                </div>
+                <div class="filter-group" style="flex: 1; min-width: 200px;">
+                    <label style="display: block; font-size: 0.8rem; margin-bottom: 5px;">Price Range</label>
+                    <select id="filter-price" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 2px;">
+                        <option value="all">Any Price</option>
+                        <option value="5-10">₱5M - ₱10M</option>
+                        <option value="10-20">₱10M - ₱20M</option>
+                        <option value="20+">₱20M+</option>
+                    </select>
+                </div>
+                <button id="apply-filters" class="btn btn-primary">Apply Filters</button>
+            </div>
+
+            <div id="listings-grid" class="property-grid">
+                <!-- Properties will be injected by JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;"><img src="assets/images/mrd-logo.jpg" alt="MRD Logo" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color);"><div style="display: flex; flex-direction: column; line-height: 1;"><span style="font-size: 1.2rem; color: var(--primary-color); margin-left: 0;">MRD-PERMITES</span><span style="font-size: 0.6rem; color: var(--white); letter-spacing: 1px; font-family: 'Poppins', sans-serif;" class="logo-sub">REAL ESTATE SERVICES</span></div></a>
+                <p>Your premier partner in finding luxury condominiums and premium properties in the Philippines.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com/mrdpermites"><i data-lucide="facebook"></i></a>
+                    <a href="https://facebook.com/mrdpermites"><i data-lucide="instagram"></i></a>
+                    <a href="https://facebook.com/mrdpermites"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="listings.html">Properties</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i data-lucide="map-pin"></i> Antipolo City, Philippines</p>
+                <p><i data-lucide="phone"></i> +63-927-422-3645</p>
+                <p><i data-lucide="mail"></i> amoresj631@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MRD-Permites Real Estate Services. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
